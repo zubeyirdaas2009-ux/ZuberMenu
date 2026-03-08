@@ -1,0 +1,502 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Cairo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:#e0e0e0;
+    background:linear-gradient(135deg,#0c0c0c 0%,#000 100%);
+    line-height:1.6;
+    overflow-x:hidden;
+    padding-top:69px;
+}
+
+/* ================================
+   NAVIGATION BAR
+================================ */
+.home-nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between; 
+    align-items:center;
+    flex-wrap:wrap; /* يسمح للعناصر بالانتقال لسطر جديد عند صغر الشاشة */
+    padding:10px 20px;
+    background:rgba(0,0,0,0.95);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    z-index:1000;
+    transition:0.3s;
+}
+
+/* Logo */
+.div-img{
+    display:flex;
+    align-items:center;
+    margin-right:auto;
+    margin-bottom:0; /* لإزالة الفراغ عند الانتقال لسطر جديد */
+}
+
+.div-img .logo{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+/* Nav Buttons */
+.nav-btn{
+    color:#fff;
+    background:transparent;
+    border:2px solid #fff;
+    margin-left:12px;
+    padding:6px 12px;
+    font-size:0.8rem;
+    font-weight:500;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* Nav Icons */
+.nav-icons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+/* Nav Buttons */
+.nav-btn{
+    color:#fff;
+    background:transparent;
+    border:2px solid #fff;
+    margin-left:12px;
+    padding:6px 12px;
+    font-size:0.8rem;
+    font-weight:500;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.nav-btn:hover{
+    color:#000;
+    background:#fff;
+    transform:scale(1.1);
+}
+
+/* Nav Icons */
+.nav-icons{
+    display:flex;
+    gap:10px;
+}
+.nav-icon{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:40px;
+    height:40px;
+    border:2px solid #fff;
+    border-radius:50%;
+    color:#fff;
+    text-decoration:none;
+    font-size:18px;
+    transition:0.3s;
+}
+.nav-icon:hover{
+    background:#fff;
+    color:#000;
+    transform:scale(1.1);
+}
+
+/* ================================
+   HERO / BANNER
+================================ */
+.banner{
+    text-align:center;
+    padding:60px 20px 40px;
+}
+.home-h1{
+    font-size:3rem;
+    font-weight:700;
+    color:#fff;
+    margin:20px 0;
+    animation:fadeInDown 0.8s ease;
+}
+.home-text{
+    font-size:1rem;
+    color:#b7b9bc;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+    animation:fadeInDown 0.8s ease;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.support{
+    color:#fff;
+    font-size:1rem;
+    border:none;
+    border-radius:50px;
+    padding:12px 35px;
+    margin-top:20px;
+    background:linear-gradient(135deg,#a310a8,#502a75);
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.support:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 50px rgba(255,0,255,0.4);
+}
+
+/* ================================
+   CARDS / SECTIONS
+================================ */
+.cart-div{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:40px 20px;
+}
+
+.cart-1{
+    width:100%;
+    max-width:900px;
+    padding:30px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.cart-1:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,0.08);
+    border-color:rgba(255,255,255,0.4);
+    box-shadow:0 15px 30px rgba(255,255,255,0.1);
+}
+
+/* ================================
+   PROJECT GRID
+================================ */
+/* ================================
+   PROJECT GRID ثابت 3 أعمدة
+================================ */
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr); /* 3 أعمدة دائمًا */
+    gap:25px;
+    padding:40px 20px;
+}
+
+/* باقي التصميم كما هو */
+.project-card{
+    text-align:center;
+    border-radius:16px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    transition:0.3s;
+    overflow:hidden;
+}
+
+.project-card:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,0.08);
+    border-color:rgba(255,255,255,0.4);
+}
+
+.project-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.project-card h2{
+    margin:15px 0 10px;
+    font-size:1.3rem;
+    color:#ffae00;
+}
+
+.project-card p{
+    margin:0 15px 15px;
+    color:#b0b0b0;
+    font-size:0.95rem;
+}
+
+/* ================================
+   SOCIAL MEDIA
+================================ */
+.social-media{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:30px 20px;
+    background:rgba(0,0,0,0.25);
+}
+
+.social-media .rights-text{
+    width:100%;
+    text-align:center;
+    font-size:1rem;
+    color:#b7b7b7;
+}
+
+.icon{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:2px solid #fff;
+    color:#fff;
+    text-decoration:none;
+    transition:0.3s;
+    font-size:20px;
+}
+.icon:hover{
+    background:#fff;
+    color:#000;
+    transform:scale(1.1);
+}
+
+/* SOCIAL COLORS */
+#instagram{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF,#515BD4);}
+#tiktok{background:#0c0c0c;}
+#in{background:#0A66C2;}
+#facebook{background:#1877F2;}
+#whatsapp{background:#25D366;}
+#x{background:#000;}
+#youtube{background:#FF0000;}
+#google{background:#4285F4;}
+
+/* ================================
+   ANIMATIONS
+================================ */
+@keyframes fadeInDown{
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media(max-width:1024px){
+    .projects-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .home-nav{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+        padding:10px 15px;
+    }
+
+    .nav-btn{
+        padding:5px 10px;
+        font-size:0.75rem;
+        margin-left:8px;
+    }
+
+    .banner{
+        margin:50px 10px 40px;
+    }
+
+    .home-h1{
+        font-size:2rem;
+    }
+
+    .home-text{
+        font-size:0.9rem;
+    }
+
+    .support{
+        padding:8px 25px;
+        font-size:0.85rem;
+    }
+
+    .cart-1{
+        padding:20px;
+    }
+
+    .projects-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:20px;
+        padding:20px 10px;
+    }
+
+    .project-card img{
+        height:150px;
+    }
+
+    .social-media .icon{
+        width:40px;
+        height:40px;
+        font-size:18px;
+    }
+}
+
+@media(max-width:480px){
+    .home-h1{
+        font-size:1.7rem;
+    }
+
+    .home-text{
+        font-size:0.8rem;
+    }
+
+    .support{
+        padding:6px 20px;
+        font-size:0.8rem;
+    }
+
+    .project-card h2{
+        font-size:1.1rem;
+    }
+
+    .project-card p{
+        font-size:0.75rem;
+    }
+
+    .cart-1{
+        padding:15px;
+    }
+
+    .projects-grid{
+        grid-template-columns:1fr;
+        gap:15px;
+        padding:10px;
+    }
+
+    .social-media .icon{
+        width:35px;
+        height:35px;
+        font-size:16px;
+    }
+}
+
+/* ================================
+   NAVIGATION BAR مرن على الموبايل
+================================ */
+.home-nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between; 
+    align-items:center;
+    flex-wrap:wrap; /* يسمح للعناصر بالانتقال لسطر جديد عند صغر الشاشة */
+    padding:10px 20px;
+    background:rgba(0,0,0,0.95);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    z-index:1000;
+    transition:0.3s;
+}
+
+/* Logo */
+.div-img{
+    display:flex;
+    align-items:center;
+    margin-right:auto;
+    margin-bottom:0; /* لإزالة الفراغ عند الانتقال لسطر جديد */
+}
+
+.div-img .logo{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+/* Nav Buttons */
+.nav-btn{
+    color:#fff;
+    background:transparent;
+    border:2px solid #fff;
+    margin-left:12px;
+    padding:6px 12px;
+    font-size:0.8rem;
+    font-weight:500;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* Nav Icons */
+.nav-icons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+/* Responsive adjustments */
+@media(max-width:768px){
+    .home-nav{
+        flex-direction:row; /* تبقى صف افتراضي */
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+    }
+
+    .div-img{
+        margin-bottom:0;
+    }
+
+    .nav-btn{
+        padding:5px 10px;
+        font-size:0.75rem;
+        margin-left:5px;
+    }
+}
+
+@media(max-width:480px){
+    .home-nav{
+        flex-direction:column; /* عناصر على شكل عمود إذا صغرت جدًا */
+        align-items:flex-start;
+        gap:8px;
+    }
+
+    .div-img{
+        margin-bottom:10px;
+    }
+
+    .nav-btn{
+        margin-left:0;
+        width:100%;
+    }
+
+    .nav-icons{
+        width:100%;
+        justify-content:flex-start;
+    }
+}
+

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة الهروب من الحواجز</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e1e2f, #2c2c3d);
+    font-family: Arial, sans-serif;
+    direction: rtl;
+}
+
+#gameContainer {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    background: linear-gradient(to bottom, #14141f, #1f1f2f);
+    border: 3px solid #333;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    border-radius: 15px;
+}
+
+#player {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: url('logo.png') center/cover no-repeat;
+    border-radius: 50%;
+    bottom: 20px;
+    left: 175px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+    border-bottom: #FFD700 3px solid;
+    border-top: #764ba2 3px solid;
+    border-left: #667eea 3px solid;
+    border-right: #FF6B6B 3px solid;
+}
+
+.obstacle {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+#score {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #FFD700;
+    z-index: 100;
+}
+
+#lives {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #FF6B6B;
+    z-index: 100;
+}
+
+#gameOver {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 200;
+    display: none;
+    min-width: 300px;
+}
+
+#gameOver h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+#gameOver p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#gameOver button {
+    padding: 12px 30px;
+    font-size: 18px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#gameOver button:hover {
+    background: #764ba2;
+}
+
+#instructions {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 14px;
+    z-index: 100;
+}
+</style>
+</head>
+<body>
+<div id="gameContainer">
+    <div id="score">النقاط: 0</div>
+    <div id="lives">القلوب: ❤️❤️❤️</div>
+    <div id="player"></div>
+    <div id="gameOver">
+        <h1>انتهت اللعبة!</h1>
+        <p id="finalScore">النقاط النهائية: 0</p>
+        <button onclick="restartGame()">إعادة اللعبة</button>
+    </div>
+    <div id="instructions">← → للتحرك | اضغط على الشاشة للتحكم</div>
+</div>
+
+<script>
+const gameContainer = document.getElementById('gameContainer');
+const player = document.getElementById('player');
+const scoreDisplay = document.getElementById('score');
+const livesDisplay = document.getElementById('lives');
+const gameOverScreen = document.getElementById('gameOver');
+const finalScoreDisplay = document.getElementById('finalScore');
+
+let playerX = 175;
+let score = 0;
+let lives = 3;
+let isGameRunning = false;
+let obstacleSpeed = 3; // أخف وأبطأ قليلاً
+let obstacleSpawnRate = 2500; // أبطأ قليلاً
+let spawnCounter = 0;
+const keys = {};
+
+const emojis = ["🍎","🍒","🍇","🍉","🍍","🥝",];
+
+// التحكم بالكيبورد
+document.addEventListener('keydown', e => {
+    keys[e.key] = true;
+    if(!isGameRunning) { startGame(); }
+});
+document.addEventListener('keyup', e => { keys[e.key] = false; });
+
+// التحكم باللمس
+let touchStartX = 0;
+document.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    if(!isGameRunning) { startGame(); }
+});
+document.addEventListener('touchmove', e => {
+    if(!isGameRunning) return;
+    const touchX = e.touches[0].clientX;
+    const diff = touchX - touchStartX;
+    if(diff > 0 && playerX < 340) playerX += 5;
+    else if(diff < 0 && playerX > 0) playerX -= 5;
+    player.style.left = playerX + 'px';
+    touchStartX = touchX;
+});
+
+function createObstacle() {
+    const obstacle = document.createElement('div');
+    obstacle.className = 'obstacle';
+    obstacle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const randomX = Math.random() * 340;
+    obstacle.style.left = randomX + 'px';
+    obstacle.style.top = '-60px';
+    gameContainer.appendChild(obstacle);
+
+    let obstacleY = -60;
+    const moveObstacle = setInterval(() => {
+        if(!isGameRunning) { clearInterval(moveObstacle); obstacle.remove(); return; }
+        obstacleY += obstacleSpeed;
+        obstacle.style.top = obstacleY + 'px';
+
+        if(checkCollision(randomX, obstacleY)) {
+            obstacle.remove();
+            clearInterval(moveObstacle);
+            lives--;
+            updateLives();
+            if(lives <= 0) { endGame(); return; }
+        }
+
+        if(obstacleY > 600) {
+            clearInterval(moveObstacle);
+            obstacle.remove();
+            score++;
+            scoreDisplay.textContent = 'النقاط: ' + score;
+            if(score % 5 === 0) obstacleSpeed += 0.3;
+        }
+    }, 30);
+}
+
+function checkCollision(obstacleX, obstacleY) {
+    const playerRect = {x: playerX, y: 550, width:50, height:50};
+    const obstacleRect = {x: obstacleX, y: obstacleY, width:60, height:60};
+    return !(playerRect.x + playerRect.width < obstacleRect.x ||
+             playerRect.x > obstacleRect.x + obstacleRect.width ||
+             playerRect.y + playerRect.height < obstacleRect.y ||
+             playerRect.y > obstacleRect.y + obstacleRect.height);
+}
+
+function updateLives() {
+    livesDisplay.textContent = 'القلوب: ' + '❤️'.repeat(lives);
+}
+
+function endGame() {
+    isGameRunning = false;
+    gameOverScreen.style.display = 'block';
+    finalScoreDisplay.textContent = 'النقاط النهائية: ' + score;
+}
+
+function restartGame() {
+    playerX = 175;
+    score = 0;
+    lives = 3;
+    obstacleSpeed = 3;
+    spawnCounter = 0;
+    isGameRunning = false;
+    scoreDisplay.textContent = 'النقاط: 0';
+    updateLives();
+    gameOverScreen.style.display = 'none';
+    const obstacles = document.querySelectorAll('.obstacle');
+    obstacles.forEach(o => o.remove());
+    player.style.left = playerX + 'px';
+}
+
+function startGame() {
+    isGameRunning = true;
+    gameLoop();
+}
+
+function gameLoop() {
+    if(!isGameRunning) return;
+
+    if(keys['ArrowLeft'] && playerX > 0) playerX -= 7;
+    if(keys['ArrowRight'] && playerX < 340) playerX += 7;
+    player.style.left = playerX + 'px';
+
+    spawnCounter++;
+    if(spawnCounter > obstacleSpawnRate / 30) {
+        createObstacle();
+        spawnCounter = 0;
+    }
+
+    requestAnimationFrame(gameLoop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Store</title>
+    <link rel="stylesheet" href="css/card.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="card-container">
+    <h1 class="card-title">Your Cart</h1>
+
+    <div class="cart-items">
+        <div class="cart-item">
+            <img src="images/image.jpeg" alt="Product 1" class="cart-img">
+            <div class="item-info">
+                <h2 class="item-name">Product 1</h2>
+                <p class="item-price">$29.99</p>
+                <input type="number" min="1" value="1" class="item-quantity">
+            </div>
+            <button class="remove-btn"><i class="fas fa-trash"></i></button>
+        </div>
+
+        <div class="cart-item">
+            <img src="images/image-2.jpeg" alt="Product 2" class="cart-img">
+            <div class="item-info">
+                <h2 class="item-name">Product 2</h2>
+                <p class="item-price">$49.99</p>
+                <input type="number" min="1" value="1" class="item-quantity">
+            </div>
+            <button class="remove-btn"><i class="fas fa-trash"></i></button>
+        </div>
+    </div>
+
+    <div class="cart-summary">
+        <p class="total-text">Total: <span class="total-price">$79.98</span></p>
+        <button class="checkout-btn" onclick="window.location.href='payment.html'">Checkout</button>
+    </div>
+
+    <p class="back-text">
+        <button class="back-btn" onclick="window.location.href='home.html'">Back to Store</button>
+    </p>
+</div>
+
+</body>
+</html>

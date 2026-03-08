@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الهواتف الذكية - PhoneHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- Loader -->
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <nav>
+                <ul>
+                    <img src="images/logo.png" alt="PhoneHub Logo" class="logo">
+                    <li><a href="#chargers">الشواحن</a></li>
+                    <li><a href="#phones">الهواتف</a></li>
+                    <li><a href="#cases">الكفرات</a></li>
+                    <li><a href="#services">الصيانة</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>متجر الهواتف الذكية الأول</h1>
+        <p>أحدث الهواتف والملحقات بأفضل الأسعار</p>
+        <button class="cta-btn" onclick="document.getElementById('phones').scrollIntoView({behavior: 'smooth'})">تسوق الآن</button>
+    </section>
+
+    <!-- Phones Section -->
+    <section class="container">
+        <h2 class="section-title" id="phones">📱 الهواتف الذكية</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+            <button class="filter-btn" onclick="filterProducts('flagship')">الفئة الأولى</button>
+            <button class="filter-btn" onclick="filterProducts('midrange')">الفئة المتوسطة</button>
+            <button class="filter-btn" onclick="filterProducts('budget')">الفئة الاقتصادية</button>
+        </div>
+        <div class="products-grid" id="phonesGrid"></div>
+    </section>
+
+    <!-- Chargers Section -->
+    <section class="container">
+        <h2 class="section-title" id="chargers">⚡ الشواحن السريعة</h2>
+        <div class="products-grid" id="chargersGrid"></div>
+    </section>
+
+    <!-- Cases Section -->
+    <section class="container">
+        <h2 class="section-title" id="cases">🛡️ كفرات الحماية</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCases('all')">الكل</button>
+            <button class="filter-btn" onclick="filterCases('silicone')">سيليكون</button>
+            <button class="filter-btn" onclick="filterCases('leather')">جلد</button>
+            <button class="filter-btn" onclick="filterCases('metal')">معادن</button>
+        </div>
+        <div class="products-grid" id="casesGrid"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="container" id="services">
+        <h2 class="section-title">🔧 خدمات الصيانة</h2>
+        <div class="services">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <div class="service-title">إصلاح الشاشة</div>
+                    <div class="service-desc">استبدال سريع وآمن للشاشات المكسورة بجودة عالية</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔋</div>
+                    <div class="service-title">استبدال البطارية</div>
+                    <div class="service-desc">بطاريات أصلية بضمان 12 شهر</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💧</div>
+                    <div class="service-title">إزالة الرطوبة</div>
+                    <div class="service-desc">فحص وإصلاح أجهزة تعرضت للماء</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <div class="service-title">التنظيف الشامل</div>
+                    <div class="service-desc">تنظيف عميق والتخلص من الغبار والأتربة</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <div class="service-title">إصلاح البورد</div>
+                    <div class="service-desc">إصلاح المشاكل الإلكترونية والبورد</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📞</div>
+                    <div class="service-title">دعم فني 24/7</div>
+                    <div class="service-desc">استشارات مجانية من فريق خبراء</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>متجر الهواتف الذكية PhoneHub</h3>
+            <p>جميع المنتجات بضمان رسمي | توصيل مجاني | ضمان استرجاع الأموال</p>
+            <p>&copy; 2024 PhoneHub. جميع الحقوق محفوظة.</p>
+            <p>📧 support@phonehub.com | 📞 +966-00-0000000</p>
+        </div>
+    </footer>
+
+    <script>
+        // Phones Data (20 types)
+        const phones = [
+            { id: 1, name: 'iPhone 15 Pro Max', price: '4,499 ر.س', emoji: '📱', category: 'flagship', rating: '⭐⭐⭐⭐⭐' },
+            { id: 2, name: 'Samsung Galaxy S24 Ultra', price: '4,299 ر.س', emoji: '📱', category: 'flagship', rating: '⭐⭐⭐⭐⭐' },
+            { id: 3, name: 'Google Pixel 8 Pro', price: '3,899 ر.س', emoji: '📱', category: 'flagship', rating: '⭐⭐⭐⭐⭐' },
+            { id: 4, name: 'OnePlus 12', price: '3,599 ر.س', emoji: '📱', category: 'flagship', rating: '⭐⭐⭐⭐⭐' },
+            { id: 5, name: 'Xiaomi 14 Ultra', price: '3,299 ر.س', emoji: '📱', category: 'flagship', rating: '⭐⭐⭐⭐' },
+            { id: 6, name: 'iPhone 15', price: '3,199 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐⭐' },
+            { id: 7, name: 'Samsung Galaxy A54', price: '1,899 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐⭐' },
+            { id: 8, name: 'Xiaomi 13', price: '1,799 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐⭐' },
+            { id: 9, name: 'Redmi Note 13', price: '999 ر.س', emoji: '📱', category: 'budget', rating: '⭐⭐⭐⭐' },
+            { id: 10, name: 'Oppo Reno 10', price: '2,099 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐⭐' },
+            { id: 11, name: 'Vivo X100', price: '2,499 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐⭐' },
+            { id: 12, name: 'Realme GT', price: '1,599 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐⭐' },
+            { id: 13, name: 'Honor Magic 6', price: '2,799 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐⭐' },
+            { id: 14, name: 'Motorola Edge 50', price: '1,699 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐' },
+            { id: 15, name: 'Nothing Phone 2a', price: '1,299 ر.س', emoji: '📱', category: 'budget', rating: '⭐⭐⭐⭐' },
+            { id: 16, name: 'Samsung Galaxy A14', price: '799 ر.س', emoji: '📱', category: 'budget', rating: '⭐⭐⭐' },
+            { id: 17, name: 'Infinix Hot 30', price: '599 ر.س', emoji: '📱', category: 'budget', rating: '⭐⭐⭐' },
+            { id: 18, name: 'Tecno Spark 20', price: '499 ر.س', emoji: '📱', category: 'budget', rating: '⭐⭐⭐' },
+            { id: 19, name: 'Poco X6 Pro', price: '1,499 ر.س', emoji: '📱', category: 'midrange', rating: '⭐⭐⭐⭐' },
+            { id: 20, name: 'Samsung Galaxy S24', price: '3,999 ر.س', emoji: '📱', category: 'flagship', rating: '⭐⭐⭐⭐⭐' }
+        ];
+
+        // Chargers Data (5 types)
+        const chargers = [
+            { id: 1, name: 'شاحن سريع 65W', price: '199 ر.س', emoji: '⚡' },
+            { id: 2, name: 'شاحن لاسلكي سريع 30W', price: '249 ر.س', emoji: '⚡' },
+            { id: 3, name: 'شاحن USB-C 100W', price: '299 ر.س', emoji: '⚡' },
+            { id: 4, name: 'شاحن بطارية خارجية 20000mAh', price: '349 ر.س', emoji: '⚡' },
+            { id: 5, name: 'شاحن سيارة سريع مزدوج', price: '149 ر.س', emoji: '⚡' }
+        ];
+
+        // Cases Data (25 per phone - 5 per phone)
+        const caseTypes = [
+            { name: 'كفر سيليكون ناعم', emoji: '🛡️', category: 'silicone' },
+            { name: 'كفر جلد فاخر', emoji: '🛡️', category: 'leather' },
+            { name: 'كفر معدني قوي', emoji: '🛡️', category: 'metal' },
+            { name: 'كفر ماص للصدمات', emoji: '🛡️', category: 'silicone' },
+            { name: 'كفر شفاف مرن', emoji: '🛡️', category: 'silicone' }
+        ];
+
+        let cases = [];
+        phones.forEach((phone, phIndex) => {
+            caseTypes.forEach((caseType, cIndex) => {
+                cases.push({
+                    id: phIndex * 5 + cIndex + 1,
+                    name: `${caseType.name} - ${phone.name}`,
+                    price: (149 + Math.random() * 150).toFixed(0) + ' ر.س',
+                    emoji: caseType.emoji,
+                    category: caseType.category,
+                    phoneModel: phone.name
+                });
+            });
+        });
+
+        // Render Functions
+        function renderProducts(products, gridId) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = products.map(product => `
+            <div class="product-card">
+                <div class="product-image">${product.emoji}</div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">${product.price}</div>
+                        ${product.rating ? `<div class="product-rating">${product.rating}</div>` : ''}
+                        <button class="add-to-cart" onclick="alert('✅ تمت إضافة المنتج للسلة')">أضف للسلة</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Functions
+        function filterProducts(category) {
+            const filtered = category === 'all' ? phones : phones.filter(p => p.category === category);
+            renderProducts(filtered, 'phonesGrid');
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function filterCases(category) {
+            const filtered = category === 'all' ? cases : cases.filter(c => c.category === category);
+            renderProducts(filtered, 'casesGrid');
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Initial Render
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts(phones, 'phonesGrid');
+            renderProducts(chargers, 'chargersGrid');
+            renderProducts(cases, 'casesGrid');
+        });
+        </script>
+        <div id="loader">
+            <div class="spinner">
+                <div></div><div></div><div></div><div></div>
+            </div>
+        </div>
+</body>
+</html>

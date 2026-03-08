@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #000000 0%, #053b02 100%);
+    overflow-x: hidden;
+    font-family: "Poppins", "Cairo", sans-serif;
+    color: #fff;
+}
+
+.h3{
+    margin-left:9%;
+}
+
+.home-nav {
+    display: flex;
+    justify-content: center;
+    padding: 25px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+}
+
+
+.nav-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(20, 20, 20, 0.4);
+    backdrop-filter: blur(15px);
+    height: 65px;
+    gap: 15px;
+    width: 480px;
+    border: 2px solid #0b8000;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(11, 128, 0, 0.4), inset 0 0 10px rgba(11, 128, 0, 0.1);
+    transition: 0.3s;
+}
+
+.nav-div:hover {
+    box-shadow: 0 0 30px rgba(11, 128, 0, 0.6), inset 0 0 12px rgba(11, 128, 0, 0.15);
+}
+
+.nav-btn {
+    height: 42px;
+    width: 42px;
+    border: 2px solid #0b8000;
+    background: rgba(11, 128, 0, 0.08);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    color: #0b8000;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #0b8000;
+    color: white;
+    transform: scale(1.15);
+    box-shadow: 0 0 12px rgba(11, 128, 0, 0.7);
+}
+
+.blur-div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.login-cart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 130px);
+    width: 500px;
+    border-radius: 12px;
+    background: rgba(20, 20, 20, 0.35);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 6px 30px rgba(0,0,0,0.4);
+    transition: all 0.4s ease;
+}
+.login-cart:hover{
+    border-color: #0b8000;
+    box-shadow: 0 8px 25px rgba(11, 128, 0, 0.3);
+}
+
+.login-cart h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #0b8000;
+    text-align: center;
+}
+
+.login-input {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    background: rgba(20, 20, 20, 0.6);
+    border: 2px solid #0b8000;
+    border-radius: 8px;
+    color: #fff;
+    font-family: "Poppins", "Cairo", sans-serif;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.login-input:focus {
+    outline: none;
+    background: rgba(11, 128, 0, 0.1);
+    box-shadow: 0 0 15px rgba(11, 128, 0, 0.5);
+}
+
+.login-btn {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    margin-top: 10px;
+    background: #0b8000;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #089000;
+    box-shadow: 0 0 20px rgba(11, 128, 0, 0.7);
+}
+
+.login-cart a {
+    margin-top: 15px;
+    color: #0b8000;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.login-cart a:hover {
+    color: #fff;
+}
+
+/* Media Query للشاشات الصغيرة (الهاتف) */
+@media (max-width: 600px) {
+    /* تصغير الكارت والناف */
+    .card-container {
+        width: 90%; /* الناف يشغل معظم الشاشة */
+        padding: 20px; /* تقليل البادينغ */
+    }
+
+    /* تصغير العناصر داخل الكارت */
+    .cart-item {
+        flex-direction: column; /* يجعل الصورة والفاصيل تحت بعض */
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .cart-img {
+        width: 60px; /* تصغير الصورة */
+        height: 60px;
+    }
+
+    .item-name {
+        font-size: 0.9em; /* تصغير النص */
+    }
+
+    .item-price {
+        font-size: 0.85em;
+    }
+
+    .item-quantity {
+        width: 50px;
+        padding: 3px;
+    }
+
+    .checkout-btn {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+    }
+
+    .cart-summary {
+        flex-direction: column; /* يصبح العمود بدل الصف */
+        gap: 10px;
+        align-items: flex-start;
+    }
+}

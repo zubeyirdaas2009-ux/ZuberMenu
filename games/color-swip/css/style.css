@@ -1,0 +1,175 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background: linear-gradient(-45deg,#0f0f14,#1a1a2e,#0f0f14,#1a1a2e);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.game{
+  width:100%;
+  max-width:450px;
+  padding:25px;
+  text-align:center;
+  background: rgba(20,20,30,0.95);
+  border-radius:25px;
+  box-shadow:0 0 50px rgba(0,0,0,0.6);
+}
+
+h2{
+  margin-bottom:20px;
+  font-size:1.8em;
+  color:#fff;
+  text-shadow:0 0 8px #667eea;
+}
+
+/* Display */
+.display{
+  width:150px;
+  height:150px;
+  margin:15px auto;
+  border-radius:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#222;
+  box-shadow:0 4px 15px rgba(0,0,0,0.5);
+  transition:background 0.2s;
+  position:relative;
+}
+
+#logoDisplay{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:none;
+}
+
+/* Hearts */
+.hearts{
+  font-size:22px;
+  margin:10px;
+}
+
+/* Timer */
+.timer{
+  height:10px;
+  background:#333;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.timer-bar{
+  height:100%;
+  width:100%;
+  background:linear-gradient(90deg,#00f260,#0575e6);
+  transition:width 0.05s linear, background 0.3s;
+  border-radius:20px;
+}
+
+/* Buttons Grid */
+.buttons{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:5px;
+  margin-top:15px;
+}
+
+/* Buttons */
+.btn{
+  width:100%;
+  aspect-ratio:1/1;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition: all 0.2s ease;
+  box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.btn:hover:not(:disabled){
+  transform: scale(1.1);
+  box-shadow:0 6px 20px rgba(0,0,0,0.6);
+}
+
+.btn:active:not(:disabled){
+  transform: scale(0.95);
+}
+
+/* Colors */
+.red{background:#ff3b3b;}
+.blue{background:#3498db;}
+.green{background:#2ecc71;}
+.orange{background:#ff8c00;}
+
+/* Logo Button */
+.logoBtn{
+  padding:0;
+  overflow:hidden;
+}
+
+.logoBtn img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Start Button */
+.start{
+  margin-top:15px;
+  width:100%;
+  height:45px;
+  border:none;
+  border-radius:12px;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  color:white;
+  font-size:1.1em;
+  font-weight:bold;
+  cursor:pointer;
+  transition: all 0.3s ease;
+}
+
+.start:hover{
+  transform: translateY(-2px);
+  box-shadow:0 8px 25px rgba(102,126,234,0.7);
+}
+
+/* Flash Effects */
+.flash{
+  position:absolute;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  pointer-events:none;
+  animation: flashAnim 0.3s ease;
+}
+
+@keyframes flashAnim{
+  0%{opacity:0.8;}
+  100%{opacity:0;}
+}
+
+.wrongFlash{
+  background: rgba(255,0,0,0.6);
+}
+
+.correctFlash{
+  background: rgba(0,255,0,0.5);
+}

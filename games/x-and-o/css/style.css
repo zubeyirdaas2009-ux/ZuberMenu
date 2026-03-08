@@ -1,0 +1,156 @@
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Body ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212; /* خلفية داكنة */
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== Container ===== */
+.container {
+    background: #1e1e1e;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* ===== Logo ===== */
+.container img {
+    display: block;
+    margin: 0 auto 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    border-left: #61afff 4px solid;
+    border-bottom: #61ff95 4px solid;
+    border-top: #ff6d60 4px solid;
+    border-right: #ffbf5f 4px solid;
+}
+
+/* ===== العنوان ===== */
+.title {
+    text-align: center;
+    color: #ff6f61;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* ===== معلومات اللعبة ===== */
+.info {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 16px;
+    min-height: 25px;
+}
+
+/* ===== لوحة اللعبة ===== */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #2c2c2c;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: #3a3a3a;
+    border-radius: 10px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.cell:hover {
+    background: #505050;
+    transform: translateY(-2px);
+}
+
+.cell.x {
+    color: #ff6f61;
+}
+
+.cell.o {
+    color: #61afff;
+}
+
+/* ===== أزرار التحكم ===== */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-btn {
+    background: #ff6f61;
+    color: #fff;
+}
+
+.reset-btn:hover {
+    background: #e65c50;
+}
+
+.new-game-btn {
+    background: #61afff;
+    color: #fff;
+}
+
+.new-game-btn:hover {
+    background: #5094e6;
+}
+
+/* ===== إحصائيات ===== */
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.stat-box {
+    background: #2c2c2c;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #bbb;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff6f61;
+}
+
+
+
+/* ===== استجابة الهواتف ===== */
+@media(max-width: 480px) {
+    .container { padding: 20px; }
+    .cell { font-size: 24px; }
+    .title { font-size: 24px; }
+}

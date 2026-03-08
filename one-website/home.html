@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="home-div">
+
+    <!-- Navbar -->
+    <nav class="home-nav">
+        <div class="nav-left">
+            <button class="nav-btn" onclick="window.location.href='home.html'">Home</button>
+            <button class="nav-btn" onclick="window.location.href='login.html'">Log In</button>
+            <button class="nav-btn" onclick="window.location.href='payment.html'">Payment</button>
+            <button class="nav-btn" onclick="window.location.href='support.html'">Support</button>
+        </div>
+
+        <img src="images/logo.png" class="logo">
+    </nav>
+    <hr class="nav-hr">
+
+    <!-- Products Grid -->
+    <div class="cart-div products-div">
+        <div class="cart-1 product-card blur">
+            <img src="images/image.jpeg" alt="Product 1" class="product-img">
+            <h2 class="product-name">Product 1</h2>
+            <p class="product-price">$29.99</p>
+            <button class="support add-btn">Add to Cart</button>
+        </div>
+
+        <div class="cart-1 product-card blur">
+            <img src="images/image-2.jpeg" alt="Product 2" class="product-img">
+            <h2 class="product-name">Product 2</h2>
+            <p class="product-price">$49.99</p>
+            <button class="support add-btn">Add to Cart</button>
+        </div>
+
+        <div class="cart-1 product-card blur">
+            <img src="images/image-3.jpeg" alt="Product 3" class="product-img">
+            <h2 class="product-name">Product 3</h2>
+            <p class="product-price">$19.99</p>
+            <button class="support add-btn">Add to Cart</button>
+        </div>
+
+        <div class="cart-1 product-card blur">
+            <img src="images/image-4.jpeg" alt="Product 4" class="product-img">
+            <h2 class="product-name">Product 4</h2>
+            <p class="product-price">$39.99</p>
+            <button class="support add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Social Media Footer -->
+    <div class="social-media footer-social">
+        <!-- Card Button دائري فوق -->
+        <button class="card" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+        </button>
+
+        <!-- أيقونات التواصل -->
+        <div class="social-icons">
+            <a class="icon" id="instagram" href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a class="icon" id="tiktok" href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a class="icon" id="in" href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a class="icon" id="facebook" href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

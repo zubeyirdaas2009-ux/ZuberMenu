@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة إكس أو</title>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+    
+    <div class="container">
+        <img src="logo.png" alt="Logo">
+    <h1 class="title">🎮 لعبة إكس أو</h1>
+
+    <div class="info" id="gameInfo">أنت: X | الكمبيوتر: O</div>
+
+    <div class="game-board" id="gameBoard">
+        <button class="cell" onclick="playerMove(0)"></button>
+        <button class="cell" onclick="playerMove(1)"></button>
+        <button class="cell" onclick="playerMove(2)"></button>
+        <button class="cell" onclick="playerMove(3)"></button>
+        <button class="cell" onclick="playerMove(4)"></button>
+        <button class="cell" onclick="playerMove(5)"></button>
+        <button class="cell" onclick="playerMove(6)"></button>
+        <button class="cell" onclick="playerMove(7)"></button>
+        <button class="cell" onclick="playerMove(8)"></button>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:15px;">
+        <button class="reset-btn" onclick="resetGame()">إعادة تعيين</button>
+        <button class="new-game-btn" onclick="newGame()">لعبة جديدة</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-label">انتصاراتك</div>
+            <div class="stat-value" id="playerWins">0</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">التعادلات</div>
+            <div class="stat-value" id="draws">0</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">انتصارات الكمبيوتر</div>
+            <div class="stat-value" id="computerWins">0</div>
+        </div>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

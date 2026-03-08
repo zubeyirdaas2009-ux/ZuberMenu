@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="payment-container">
+    <h1 class="payment-title">Payment Details</h1>
+
+    <form class="payment-form">
+        <input type="text" placeholder="Cardholder Name" required>
+        <input type="text" placeholder="Card Number" required>
+        <div class="expiry-cvv">
+            <input type="text" placeholder="Expiry Date (MM/YY)" required>
+            <input type="text" placeholder="CVV" required>
+        </div>
+        <button type="submit" class="pay-btn" onclick="window.location.href='home.html'">Pay Now</button>
+    </form>
+
+    <p class="back-text">
+        <button class="back-btn" onclick="window.location.href='home.html'">Back to Store</button>
+    </p>
+</div>
+
+</body>
+</html>
